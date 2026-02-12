@@ -23,5 +23,11 @@ def clean_yf_data(df):
     # 只取需要的標準欄位
     available_cols = ['open', 'high', 'low', 'close', 'volume']
     cols_to_keep = [c for c in available_cols if c in df.columns]
+    df = df[cols_to_keep]
 
-    return df[cols_to_keep]
+    # 資料品質檢查：過濾價格為 NaN 或成交量為 0 的列
+    df = df.dropna(subset=['close'])
+    if 'volume' in df.columns:
+        df = df[df['volume'] > 0]
+
+    return df

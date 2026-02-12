@@ -14,4 +14,9 @@ def clean_finmind_data(df):
     df = df.rename(columns={'TradingVolume': 'volume'})
     # 確保欄位都是小寫
     df.columns = [c.lower() for c in df.columns]
+
+    # 資料品質檢查：過濾價格為 NaN 或成交量為 0 的列
+    df = df.dropna(subset=['close'])
+    df = df[df['volume'] > 0]
+
     return df[['open', 'high', 'low', 'close', 'volume']]
