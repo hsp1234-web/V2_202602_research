@@ -1,0 +1,8 @@
+pandas
+numpy
+yfinance
+FinMind
+PyYAML
+scikit-learn
+matplotlib
+tqdm
