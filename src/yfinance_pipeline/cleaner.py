@@ -24,4 +24,12 @@ def clean_yf_data(df):
     available_cols = ['open', 'high', 'low', 'close', 'volume']
     cols_to_keep = [c for c in available_cols if c in df.columns]
 
-    return df[cols_to_keep]
+    df = df[cols_to_keep]
+
+    # 加入異常值濾除：剔除價格為 NaN 或成交量為 0 的資料
+    if 'close' in df.columns:
+        df = df.dropna(subset=['close'])
+    if 'volume' in df.columns:
+        df = df[df['volume'] > 0]
+
+    return df
