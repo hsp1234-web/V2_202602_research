@@ -15,8 +15,10 @@ def clean_finmind_data(df):
     # 確保欄位都是小寫
     df.columns = [c.lower() for c in df.columns]
 
-    # 資料品質檢查：過濾價格為 NaN 或成交量為 0 的列
+    # 資料品質檢查：過濾價格為 NaN/小於等於 0 或成交量為 0 的列
     df = df.dropna(subset=['close'])
-    df = df[df['volume'] > 0]
+    df = df[df['close'] > 0]
+    if 'volume' in df.columns:
+        df = df[df['volume'] > 0]
 
     return df[['open', 'high', 'low', 'close', 'volume']]

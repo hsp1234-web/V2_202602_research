@@ -25,8 +25,9 @@ def clean_yf_data(df):
     cols_to_keep = [c for c in available_cols if c in df.columns]
     df = df[cols_to_keep]
 
-    # 資料品質檢查：過濾價格為 NaN 或成交量為 0 的列
+    # 資料品質檢查：過濾價格為 NaN/小於等於 0 或成交量為 0 的列
     df = df.dropna(subset=['close'])
+    df = df[df['close'] > 0]
     if 'volume' in df.columns:
         df = df[df['volume'] > 0]
 
